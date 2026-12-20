@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121213">
+<meta name="color-scheme" content="dark">
+<title data-i18n="ldrPageTitle">Solvarix Loader (BETA) – SolvarixLauncher</title>
+<meta name="description" content="Télécharge le loader Solvarix (BETA) : il charge tes mods comme Fabric et ajoute SolvarixSync. Installation automatique avec le launcher ou à la main.">
+<link rel="canonical" href="https://solvarixlauncher.netlify.app/loader">
+<link rel="alternate" hreflang="fr" href="https://solvarixlauncher.netlify.app/loader?lang=fr">
+<link rel="alternate" hreflang="en" href="https://solvarixlauncher.netlify.app/loader?lang=en">
+<link rel="alternate" hreflang="es" href="https://solvarixlauncher.netlify.app/loader?lang=es">
+<link rel="alternate" hreflang="de" href="https://solvarixlauncher.netlify.app/loader?lang=de">
+<link rel="alternate" hreflang="pt" href="https://solvarixlauncher.netlify.app/loader?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://solvarixlauncher.netlify.app/loader">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/logo-192.png">
+<link rel="preload" href="./img/minecraft.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./pixel-font.css">
+<link rel="stylesheet" href="./launcher-theme.css">
+<style>
+:root{
+  --bg:#121213;--panel:#1b1b1e;--panel2:#222226;--line:#2e2e35;
+  --tx:#f1f1f4;--mut:#9d9daa;--ac:#2db868;--ac2:#6fdc97;--acd:#23914f;
+  color-scheme:dark
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);
+  font:16px/1.6 "Minecraft","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--ac2)}
+h1,h2,h3,h4,p,li,summary{overflow-wrap:anywhere}
+code{background:rgba(255,255,255,.09);padding:1px 6px;font-size:.88em;word-break:break-all}
+img{max-width:100%;height:auto}
+.wrap{width:100%;max-width:64rem;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);
+  background:rgba(18,18,19,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:3.8rem}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:700;font-size:1.1rem}
+.brand img{width:2rem;height:2rem}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a.l{color:var(--mut);text-decoration:none;padding:8px 10px;border-radius:6px}
+nav a.l:hover{color:var(--tx);background:var(--panel)}
+select.lang{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;font-size:.9rem;cursor:pointer}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.6rem;padding:.5rem 1.2rem;border:1px solid transparent;border-radius:8px;
+  background:var(--ac);color:#fff;font:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;text-align:center;max-width:100%;transition:background .15s,transform .15s}
+.btn:hover{background:var(--acd)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;border-color:var(--line);color:var(--tx)}
+.btn.alt:hover{border-color:var(--mut);background:var(--panel)}
+.btn.lg{min-height:3.4rem;padding:.7rem 1.6rem;font-size:1.05rem}
+.btn small{font-weight:400;opacity:.85}
+nav .btn{white-space:nowrap}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+
+/* Accueil de la page */
+.hero{padding:clamp(2rem,6vw,4.2rem) 0 clamp(1.6rem,4vw,2.6rem);
+  background:radial-gradient(60% 80% at 50% 0%,rgba(45,184,104,.16),transparent 70%)}
+.hero .tag{display:inline-block;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ac2);
+  border:1px solid rgba(45,184,104,.4);border-radius:999px;padding:.25rem .8rem;margin-bottom:1rem}
+h1{font-size:clamp(1.9rem,5.5vw,3.1rem);line-height:1.1;margin:0 0 .8rem;letter-spacing:-.01em}
+.lead{color:var(--mut);max-width:40rem;margin:0 0 1.8rem;font-size:clamp(1rem,2vw,1.12rem)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.hero-actions .btn{flex:0 1 auto}
+
+/* Carte de téléchargement */
+.apkcard{margin-top:clamp(1.6rem,4vw,2.4rem);padding:clamp(1.2rem,3vw,1.8rem);border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.apkcard h3{margin:0 0 .25rem;font-size:1.3rem}
+.apkcard .meta{color:var(--mut);font-size:.92rem;margin:0 0 1.1rem}
+.ldrbtns{display:grid;gap:.6rem;grid-template-columns:1fr}
+.ldrbtns .btn{width:100%}
+.msg{color:var(--mut);padding:1rem 0;margin:0}
+
+/* Sections */
+section.block{padding:clamp(2rem,5vw,3.2rem) 0}
+section.block+section.block{border-top:1px solid var(--line)}
+h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 1.2rem;line-height:1.2}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:1fr;counter-reset:s}
+.steps li{position:relative;padding:1.1rem 1.1rem 1.1rem 4rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:rgba(45,184,104,.15);color:var(--ac2);display:grid;place-items:center;font-weight:700}
+.steps b{color:var(--tx)}
+
+.cards{display:grid;gap:.9rem;grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.card h3{margin:0 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--mut);font-size:.95rem}
+
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:1rem 0;min-height:3rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--mut);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 1rem;color:var(--mut)}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap}
+footer a{color:var(--mut);text-decoration:none;padding:6px 0}
+footer a:hover{color:var(--tx)}
+
+/* Tablette */
+@media (min-width:641px){
+  .ldrbtns{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+/* Ordinateur */
+@media (min-width:960px){
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .ldrbtns{grid-template-columns:repeat(3,1fr)}
+}
+/* Téléphone */
+@media (max-width:640px){
+  body{font-size:17px;line-height:1.65}
+  .bar{flex-wrap:wrap;gap:0 10px;min-height:0;padding-top:8px;padding-bottom:0}
+  .brand{order:1;margin-right:auto;font-size:1.05rem}
+  nav{display:contents}
+  select.lang{order:2;min-height:2.5rem;max-width:7.5rem}
+  nav .btn{display:none}
+  nav a.l{display:block;order:3;flex:1 1 0;text-align:center;padding:12px 4px;margin-top:8px;border-top:1px solid var(--line);font-size:.95rem;border-radius:0}
+  .hero-actions .btn{flex:1 1 100%}
+  .btn.lg{width:100%}
+  details summary{min-height:3.2rem}
+  footer a{padding:8px 0}
+}
+@media (max-width:420px){.bar{gap:8px}select.lang{max-width:84px}}
+@media (max-width:560px){nav a.l{display:none}nav .btn{display:none}}
+@media (min-width:1600px){html{font-size:18px}}
+@media (min-width:2200px){html{font-size:22px}}
+@media (min-width:3000px){html{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="subpage loader-page">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="./img/logo-192.png" alt="" width="34" height="34"><span>SolvarixLauncher</span></a>
+    <nav>
+      <a class="l" href="./#fonctions" data-i18n="navFeatures">Fonctions</a>
+      <a class="l" href="./#faq" data-i18n="navFaq">FAQ</a>
+      <a class="l" href="./versions" data-i18n="navVersions">Versions</a>
+      <select class="lang" aria-label="Language"></select>
+      <a class="btn" href="./#telecharger" data-i18n="navDownload">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">BETA</span>
+      <h1 data-i18n="ldrH1">Solvarix Loader (BETA)</h1>
+      <p class="lead" data-i18n="ldrLead">Le loader Solvarix charge tes mods comme Fabric et embarque SolvarixSync, qui relie Minecraft au launcher (écrans de skins et de musique, effets de saison…). Il est en BETA : des bugs sont possibles.</p>
+      <div class="hero-actions">
+        <a class="btn lg" href="#dl" data-i18n="ldrGoDl">Voir les téléchargements</a>
+        <a class="btn lg alt" href="./#telecharger" data-i18n="ldrGetLauncher">Obtenir le launcher</a>
+      </div>
+
+      <div class="apkcard" id="dl"><p class="msg" data-i18n="latestSearch">Recherche de la dernière version…</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 data-i18n="ldrEasyH">Avec le launcher Solvarix (le plus simple)</h2>
+      <ol class="steps">
+        <li data-i18n-html="ldrE1">Installe <a href="./#telecharger">SolvarixLauncher</a>.</li>
+        <li data-i18n-html="ldrE2">Crée une instance, choisis ta version de Minecraft et le type <b>Solvarix (BETA)</b>.</li>
+        <li data-i18n-html="ldrE3">Clique sur JOUER : le launcher installe et met à jour le loader tout seul.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 data-i18n="ldrManH">À la main, comme Fabric</h2>
+      <ol class="steps">
+        <li data-i18n-html="ldrM1">Installe <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> pour ta version de Minecraft.</li>
+        <li data-i18n-html="ldrM2">Télécharge ci-dessus le fichier <code>solvarix-loader</code> de <b>la même version de Minecraft</b>.</li>
+        <li data-i18n-html="ldrM3">Copie-le dans le dossier <code>mods</code> de ton installation Minecraft (<code>.minecraft/mods</code>).</li>
+        <li data-i18n-html="ldrM4">Lance Minecraft avec le profil Fabric : le loader Solvarix se charge avec tes autres mods.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Le loader est-il stable ?</summary>
+        <p>Non, il est en BETA. Des bugs sont possibles. Signale-les pour aider à améliorer la version finale.</p>
+      </details>
+      <details>
+        <summary>Dois-je utiliser le launcher pour l'installer ?</summary>
+        <p>Non. Le launcher est la méthode la plus simple, mais tu peux aussi l'installer à la main avec Fabric, comme n'importe quel mod de loader.</p>
+      </details>
+      <details>
+        <summary>Quelle version choisir ?</summary>
+        <p>Choisis le fichier correspondant exactement à ta version de Minecraft. Un fichier d'une autre version ne fonctionnera pas.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">Accueil</a>
+    <a href="./versions">Versions</a>
+    <a href="./apk">Android</a>
+    <a href="./#faq">FAQ</a>
+  </div>
+</footer>
+
+<script src="./i18n.js"></script>
+<script>
+(async()=>{
+  const box=document.getElementById("dl");
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const size=n=>(n/1048576).toLocaleString(i18n.lang(),{minimumFractionDigits:2,maximumFractionDigits:2})+" "+i18n.t("mb");
+  let J=null,FAIL=false;
+  const render=()=>{
+    if(!J&&!FAIL)return;
+    if(!J||!J.available||!J.assets||!J.assets.length){
+      box.innerHTML='<h3>'+esc(i18n.t("apkNoneT"))+'</h3><p class="meta">'+esc(i18n.t("ldrNoneP"))+'</p><a class="btn alt" href="./#telecharger">'+esc(i18n.t("ldrNoneBtn"))+'</a>';
+      return;
+    }
+    box.innerHTML='<h3>Solvarix Loader</h3><p class="meta">'+esc(i18n.t("ldrMeta",{v:String(J.tag).replace(/^loader-v/,""),d:i18n.date(J.published_at)}))+'</p><div class="ldrbtns">'
+      +J.assets.map(x=>'<a class="btn" href="'+esc(x.url)+'">Minecraft '+esc(x.mc||"")+' ('+size(x.size)+')</a>').join("")+'</div>';
+  };
+  try{const r=await fetch("/api/loader");if(!r.ok)throw new Error(r.status);J=await r.json()}catch(e){FAIL=true}
+  render();
+  document.addEventListener("i18n",render);
+})();
+</script>
+</body>
+</html>

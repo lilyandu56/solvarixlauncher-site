@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050806">
+<meta name="color-scheme" content="dark">
+<title data-i18n="title">SolvarixLauncher – Launcher Minecraft Java gratuit avec mods et shaders</title>
+<meta name="description" content="SolvarixLauncher, le launcher Minecraft Java gratuit pour Windows, Linux et macOS : mods, shaders, packs de ressources, serveur modé, boost FPS et mise à jour automatique." data-i18n-attr="content:desc">
+<meta name="keywords" content="SolvarixLauncher, launcher Minecraft, Minecraft Java, launcher Minecraft gratuit, mods Minecraft, shaders Minecraft, serveur modé, instances Minecraft, Windows, Linux, macOS" data-i18n-attr="content:keywords">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="SolvarixLauncher">
+<link rel="canonical" href="https://solvarixlauncher.netlify.app/">
+<link rel="alternate" hreflang="fr" href="https://solvarixlauncher.netlify.app/?lang=fr">
+<link rel="alternate" hreflang="en" href="https://solvarixlauncher.netlify.app/?lang=en">
+<link rel="alternate" hreflang="es" href="https://solvarixlauncher.netlify.app/?lang=es">
+<link rel="alternate" hreflang="de" href="https://solvarixlauncher.netlify.app/?lang=de">
+<link rel="alternate" hreflang="pt" href="https://solvarixlauncher.netlify.app/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://solvarixlauncher.netlify.app/">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolvarixLauncher">
+<meta property="og:locale" content="fr_FR" data-i18n-attr="content:ogLocale">
+<meta property="og:url" content="https://solvarixlauncher.netlify.app/">
+<meta property="og:title" content="SolvarixLauncher – Launcher Minecraft Java gratuit" data-i18n-attr="content:ogTitle">
+<meta property="og:description" content="Mods, shaders, instances, serveur modé et mise à jour automatique. Pour Windows, Linux et macOS." data-i18n-attr="content:ogDesc">
+<meta property="og:image" content="https://solvarixlauncher.netlify.app/img/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Logo SolvarixLauncher" data-i18n-attr="content:logoAlt">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SolvarixLauncher – Launcher Minecraft Java gratuit" data-i18n-attr="content:ogTitle">
+<meta name="twitter:description" content="Mods, shaders, instances, serveur modé et mise à jour automatique." data-i18n-attr="content:ogDesc">
+<meta name="twitter:image" content="https://solvarixlauncher.netlify.app/img/logo-512.png">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/logo-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://solvarixlauncher.netlify.app/#site","url":"https://solvarixlauncher.netlify.app/","name":"SolvarixLauncher","inLanguage":"fr-FR"},
+{"@type":"SoftwareApplication","@id":"https://solvarixlauncher.netlify.app/#app","name":"SolvarixLauncher","url":"https://solvarixlauncher.netlify.app/","description":"Launcher Minecraft Java gratuit : mods, shaders, packs de ressources, instances, serveur modé, boost FPS et mise à jour automatique.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, macOS","image":"https://solvarixlauncher.netlify.app/img/logo-512.png","inLanguage":"fr-FR","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"SolvarixLauncher est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, SolvarixLauncher est gratuit et disponible pour Windows, Linux et macOS."}},
+{"@type":"Question","name":"Comment installer des mods, des shaders ou des packs de ressources ?","acceptedAnswer":{"@type":"Answer","text":"Crée une instance, choisis la version de Minecraft et le loader, puis ajoute mods, shaders et packs de ressources sans quitter le launcher."}},
+{"@type":"Question","name":"Comment SolvarixLauncher se met-il à jour ?","acceptedAnswer":{"@type":"Answer","text":"Le launcher se met à jour tout seul au démarrage. Le site peut aussi t'envoyer une notification dès qu'une nouvelle version sort, même quand il est fermé."}},
+{"@type":"Question","name":"Comment être prévenu d'une nouvelle version ?","acceptedAnswer":{"@type":"Answer","text":"Active les notifications sur le site : tu reçois une alerte sur ton appareil à chaque nouvelle version, sans garder le site ouvert."}},
+{"@type":"Question","name":"Windows ou macOS bloque l'installation, que faire ?","acceptedAnswer":{"@type":"Answer","text":"Sous Windows, si SmartScreen s'affiche, clique sur Informations complémentaires puis Exécuter quand même. Sous macOS, fais un clic droit sur l'application puis Ouvrir."}}
+]}
+]}
+</script>
+<link rel="preload" href="./img/minecraft.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./pixel-font.css">
+<link rel="stylesheet" href="./launcher-theme.css">
+<style>
+/* =========================================================
+   SOLVARIX · identité Minecraft × launcher gaming
+   Noir profond · vert émeraude · vert forêt · texte clair
+   Ce fichier se charge APRÈS launcher-theme.css : ses règles l'emportent.
+   ========================================================= */
+:root{
+  --void:#050806;
+  --night:#0a110d;
+  --deep:#0f1a14;
+  --forest:#15291c;
+  --moss:#1f3d28;
+  --emerald:#3ddc84;
+  --emerald2:#7dffb0;
+  --emerald-soft:#a6ffcb;
+  --glow:rgba(61,220,132,.35);
+  --line:rgba(125,255,176,.12);
+  --line2:rgba(125,255,176,.22);
+  --tx:#f1f7f3;
+  --mut:#9fb3a6;
+  --dim:#60786a;
+  --radius:4px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  min-height:100vh;color:var(--tx);overflow-x:hidden;
+  font:16px/1.65 "Minecraft","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--void);
+}
+/* Fond : plusieurs couches (lueurs, grille de blocs, vignette) */
+body::before{
+  content:"";position:fixed;inset:-10%;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 85% 8%, rgba(61,220,132,.22), transparent 70%),
+    radial-gradient(55% 45% at 5% 40%, rgba(31,61,40,.55), transparent 70%),
+    radial-gradient(70% 60% at 50% 110%, rgba(61,220,132,.14), transparent 70%),
+    linear-gradient(180deg,#07100b 0%,#050806 60%,#040605 100%);
+  animation:auroraShift 22s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;
+  background-image:
+    linear-gradient(rgba(125,255,176,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(125,255,176,.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes auroraShift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,1.5%,0) scale(1.05)}}
+
+img{max-width:100%;height:auto;display:block;image-rendering:pixelated}
+a{color:var(--emerald-soft);text-decoration:none;transition:color .2s}
+a:hover{color:#fff}
+h1,h2,h3,p,li,summary,pre{overflow-wrap:anywhere}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:2px}
+
+/* ---------- En-tête ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,8,6,.8);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--emerald),transparent);opacity:.7;
+  transform:scaleX(var(--scroll,0));transform-origin:0 50%;
+}
+.bar{display:flex;align-items:center;gap:14px;min-height:4.1rem}
+.brand{display:flex;align-items:center;gap:11px;color:var(--tx);font-weight:800;font-size:1.05rem;letter-spacing:.02em;text-shadow:2px 2px 0 #000}
+.brand img{width:2.1rem;height:2.1rem;filter:drop-shadow(0 0 10px var(--glow))}
+.brand span b{color:var(--emerald)}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a.l{color:var(--mut);padding:9px 12px;font-size:.92rem;position:relative;background:none;border:0;box-shadow:none;text-shadow:none}
+nav a.l::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--emerald);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a.l:hover{color:var(--tx);background:none}
+nav a.l:hover::after{transform:scaleX(1)}
+select.lang{background:var(--forest);color:var(--tx);border:1px solid var(--line2);box-shadow:none;padding:7px 9px;font:inherit;font-size:.88rem;cursor:pointer;border-radius:var(--radius)}
+
+/* ---------- Boutons ---------- */
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;padding:.6rem 1.35rem;
+  border-radius:var(--radius);border:1px solid var(--emerald);
+  background:linear-gradient(180deg,#4fe593 0%,#2fbf6e 55%,#1f9a56 100%);color:#04110a;font-weight:800;letter-spacing:.02em;text-shadow:none;
+  box-shadow:0 8px 24px -8px rgba(61,220,132,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  cursor:pointer;text-align:center;max-width:100%;white-space:normal;
+  transition:transform .25s ease,box-shadow .3s ease,filter .3s ease;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s ease;
+}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(180deg,#5ff09b 0%,#37cf79 55%,#23aa61 100%);box-shadow:0 0 0 1px rgba(125,255,176,.4),0 14px 34px -8px rgba(61,220,132,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.alt{background:rgba(15,26,20,.75);color:var(--tx);border-color:var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn.alt::before{background:linear-gradient(110deg,transparent 30%,rgba(61,220,132,.25) 50%,transparent 70%)}
+.btn.alt:hover{background:rgba(21,41,28,.9);border-color:var(--emerald);box-shadow:0 0 0 1px rgba(61,220,132,.35),0 12px 30px -10px rgba(61,220,132,.45)}
+.btn.sm{min-height:2.4rem;padding:.4rem .95rem;font-size:.9rem;white-space:nowrap}
+.btn.big{
+  min-height:3.5rem;padding:.8rem 1.9rem;font-size:1.05rem;
+  background:linear-gradient(180deg,#4fe593 0%,#2fbf6e 55%,#1f9a56 100%);color:#04110a;border:1px solid var(--emerald);
+  box-shadow:0 8px 24px -8px rgba(61,220,132,.55),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:none;
+}
+.btn.big:hover{background:linear-gradient(180deg,#5ff09b 0%,#37cf79 55%,#23aa61 100%);transform:translateY(-2px)}
+.btn.ok{background:linear-gradient(180deg,#1a3a27,#122a1c);color:var(--emerald-soft);border-color:var(--emerald)}
+.btn[aria-disabled=true],.btn:disabled{opacity:.4;pointer-events:none;filter:grayscale(.4)}
+.ico{width:1.3em;height:1.3em;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+
+/* ---------- Héros ---------- */
+.hero{position:relative;padding:clamp(3rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero-grid{display:grid;gap:clamp(2.5rem,5vw,4rem);align-items:center;position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .85rem;border:1px solid var(--line2);border-radius:999px;
+  background:rgba(15,26,20,.7);color:var(--emerald-soft);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.badge i{width:.5rem;height:.5rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero .logo{width:4.2rem;height:auto;margin:1.4rem 0 1rem;filter:drop-shadow(0 0 18px var(--glow))}
+h1{
+  font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.2;font-weight:900;letter-spacing:0;max-width:15ch;
+  background:linear-gradient(180deg,#ffffff 0%,#d9ffe8 45%,var(--emerald) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(61,220,132,.25));
+}
+.sub{color:var(--mut);font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:36rem;margin:1.2rem 0 2rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.meta{color:var(--dim);font-size:.85rem;margin-top:1.3rem;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+#mobnote{display:none;color:var(--mut);font-size:.9rem;margin-top:1rem;max-width:28rem}
+
+/* Scène de blocs 3D (CSS pur) */
+.scene{position:relative;height:clamp(300px,42vw,460px);perspective:1100px;display:grid;place-items:center}
+.scene::before{
+  content:"";position:absolute;width:70%;height:22%;bottom:4%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(61,220,132,.5),transparent);filter:blur(10px);
+  animation:halo 6s ease-in-out infinite;
+}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.cluster{position:relative;width:240px;height:240px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-32deg);animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateX(-18deg) rotateY(-32deg) translateY(0)}50%{transform:rotateX(-18deg) rotateY(-26deg) translateY(-14px)}}
+.cube{position:absolute;width:120px;height:120px;transform-style:preserve-3d}
+.cube .f{position:absolute;inset:0;border:1px solid rgba(0,0,0,.5);backface-visibility:hidden}
+.cube .top{transform:rotateX(90deg) translateZ(60px)}
+.cube .front{transform:translateZ(60px)}
+.cube .right{transform:rotateY(90deg) translateZ(60px)}
+.cube .back{transform:rotateY(180deg) translateZ(60px)}
+.cube .left{transform:rotateY(-90deg) translateZ(60px)}
+.cube .bottom{transform:rotateX(-90deg) translateZ(60px)}
+/* bloc herbe */
+.grass .top{background:linear-gradient(135deg,#8dffab,#3ddc84 60%,#2fa867)}
+.grass .front,.grass .right,.grass .back,.grass .left{background:linear-gradient(180deg,#3db35f 0 24%,#6b4a2a 24% 100%)}
+.grass .bottom{background:#4a3019}
+/* bloc minerai (émeraude) */
+.ore .top,.ore .f{background:#17241d}
+.ore .front::after,.ore .right::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 25% 30%,#3ddc84 0 5px,transparent 6px),
+  radial-gradient(circle at 70% 25%,#7dffb0 0 4px,transparent 5px),
+  radial-gradient(circle at 55% 70%,#3ddc84 0 6px,transparent 7px),
+  radial-gradient(circle at 20% 75%,#a6ffcb 0 3px,transparent 4px);}
+/* bloc de pierre sombre */
+.stone .f{background:linear-gradient(135deg,#2c3a33,#18221d)}
+.stone .top{background:linear-gradient(135deg,#384a41,#22302a)}
+.cube .f::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(0,0,0,.2) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(0deg,rgba(0,0,0,.2) 1px,transparent 1px) 0 0/24px 24px;}
+.cube .f::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 40%);}
+/* Bloc Solvarix : logo sur chaque face */
+.cube.c1{left:0;top:80px}
+.cube.c2{left:70px;top:20px}
+.cube.c3{left:40px;top:-30px}
+.orb{position:absolute;width:10px;height:10px;background:var(--emerald);box-shadow:0 0 14px var(--emerald),0 0 30px var(--glow);transform:rotate(45deg);animation:orbit 7s linear infinite}
+.orb.o1{top:12%;left:6%;animation-delay:-1s}
+.orb.o2{bottom:16%;right:8%;width:7px;height:7px;animation-delay:-3s}
+.orb.o3{top:40%;right:2%;width:5px;height:5px;animation-delay:-5s}
+@keyframes orbit{0%,100%{transform:rotate(45deg) translateY(0);opacity:.9}50%{transform:rotate(225deg) translateY(-16px);opacity:.4}}
+
+/* ---------- Bandeau de stats ---------- */
+.strip{position:relative;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(15,26,20,.4),rgba(21,41,28,.55),rgba(15,26,20,.4));}
+.strip .wrap{display:grid;gap:0;grid-template-columns:repeat(2,1fr)}
+.strip .it{padding:1.4rem 1rem;text-align:center;border-right:1px solid var(--line)}
+.strip .it:last-child{border-right:0}
+.strip .it b{display:block;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--emerald-soft);font-weight:800;text-shadow:0 0 22px rgba(61,220,132,.45)}
+.strip .it span{color:var(--mut);font-size:.88rem}
+@media (min-width:720px){.strip .wrap{grid-template-columns:repeat(4,1fr)}.strip .it:nth-child(2){border-right:1px solid var(--line)}.strip .it:nth-child(4){border-right:0}}
+
+/* ---------- Sections ---------- */
+section{position:relative;padding:clamp(4rem,9vw,7rem) 0}
+.eyebrow{display:inline-block;color:var(--emerald);font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;font-weight:900;letter-spacing:-.01em;margin-bottom:1rem}
+h2 em{font-style:normal;color:var(--emerald)}
+.lead{color:var(--mut);max-width:40rem;font-size:1.05rem}
+.head{margin-bottom:clamp(2rem,4vw,3.2rem);max-width:46rem}
+
+/* Reveal au défilement */
+.rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Cartes fonctions ---------- */
+.feat{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.card{
+  position:relative;padding:1.6rem;border-radius:6px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,rgba(21,41,28,.7),rgba(10,17,13,.85));
+  border:1px solid var(--line);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .4s ease,border-color .3s ease,box-shadow .4s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(61,220,132,.2),transparent 45%);
+}
+.card:hover{border-color:rgba(61,220,132,.45);box-shadow:0 20px 50px -22px rgba(61,220,132,.45)}
+.card:hover::before{opacity:1}
+.card .ic{
+  width:3.2rem;height:3.2rem;display:grid;place-items:center;margin-bottom:1.2rem;border-radius:6px;
+  background:linear-gradient(160deg,#1e4a2e,#0f2216);border:1px solid rgba(125,255,176,.3);color:var(--emerald-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 24px -6px rgba(61,220,132,.6);
+}
+.card .ic svg{width:1.6rem;height:1.6rem}
+.card h3{font-size:1.15rem;margin-bottom:.45rem;font-weight:800}
+.card p{color:var(--mut);font-size:.96rem}
+
+/* ---------- Étapes ---------- */
+.steps{display:grid;gap:1rem;counter-reset:st}
+.step{position:relative;padding:1.8rem 1.6rem 1.6rem;border-radius:6px;background:rgba(10,17,13,.6);border:1px solid var(--line)}
+.step::before{counter-increment:st;content:"0" counter(st);display:inline-grid;place-items:center;width:3rem;height:3rem;margin-bottom:1rem;border-radius:4px;
+  font-weight:900;font-size:1.1rem;color:#04110a;background:linear-gradient(180deg,#7dffb0,#2fbf6e);box-shadow:0 0 22px -4px rgba(61,220,132,.7);}
+.step h3{font-size:1.1rem;margin-bottom:.4rem}
+.step p{color:var(--mut);font-size:.95rem}
+@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Confiance ---------- */
+.trust{display:grid;gap:1rem;grid-template-columns:1fr}
+.trust>div{padding:1.3rem 1.4rem;border-radius:6px;background:rgba(10,17,13,.55);border:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start;transition:border-color .3s,transform .3s}
+.trust>div:hover{border-color:rgba(61,220,132,.4);transform:translateX(4px)}
+.trust .dot{flex:none;width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:4px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.35);color:var(--emerald)}
+.trust .dot svg{width:1.2rem;height:1.2rem}
+.trust h3{font-size:1rem;margin-bottom:.2rem}
+.trust p{color:var(--mut);font-size:.94rem}
+@media (min-width:720px){.trust{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Téléchargement ---------- */
+#telecharger{background:radial-gradient(80% 60% at 50% 0%,rgba(61,220,132,.12),transparent 70%)}
+#dls{display:grid;gap:1rem}
+.os{
+  position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem;padding:1.3rem 1.4rem;border-radius:6px;
+  background:linear-gradient(180deg,rgba(21,41,28,.65),rgba(10,17,13,.8));border:1px solid var(--line);overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+}
+.os.me{border-color:rgba(61,220,132,.6);box-shadow:0 0 0 1px rgba(61,220,132,.2),0 18px 40px -20px rgba(61,220,132,.55)}
+.os.me::after{content:"Ton système";position:absolute;top:0;right:0;padding:.3rem .7rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#04110a;background:var(--emerald);border-bottom-left-radius:6px}
+.os .logo-os{width:2.6rem;height:2.6rem;color:var(--emerald-soft);filter:drop-shadow(0 0 10px rgba(61,220,132,.4))}
+.os .info{min-width:8rem}
+.os h3{font-size:1.2rem;font-weight:800}
+.os .sz{color:var(--mut);font-size:.88rem;min-height:1.3em;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+.os .btns{display:flex;gap:.55rem;flex-wrap:wrap;margin-left:auto}
+#ldr{margin-top:1.4rem;padding:1.4rem;border-radius:6px;border:1px dashed var(--line2);background:rgba(10,17,13,.5)}#ldr[hidden]{display:none}
+#ldr h3{font-size:1.05rem;margin-bottom:.3rem}
+#ldrbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.notes{margin-top:2rem;display:grid;gap:.9rem;color:var(--mut);font-size:.95rem}
+.notes p{margin:0}
+.notes b{color:var(--emerald-soft)}
+code{background:rgba(61,220,132,.1);color:var(--emerald-soft);padding:1px 7px;border-radius:3px;font-size:.88em;word-break:break-all;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:52rem;border-radius:6px;background:rgba(10,17,13,.6);border:1px solid var(--line);padding:.3rem 1.4rem}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-child{border-top:0}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;padding:1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1.02rem;transition:color .2s}
+.faq summary:hover{color:var(--emerald-soft)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:.7rem;height:.7rem;border-right:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq p{color:var(--mut);padding:0 0 1.2rem;font-size:.97rem}
+
+/* ---------- Notifications ---------- */
+.notif{position:relative;max-width:52rem;padding:1.6rem;border-radius:6px;background:linear-gradient(135deg,rgba(21,41,28,.8),rgba(10,17,13,.9));border:1px solid rgba(61,220,132,.3);overflow:hidden}
+.notif::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;background:radial-gradient(closest-side,rgba(61,220,132,.3),transparent);pointer-events:none}
+.notif h3{font-size:1.2rem;margin-bottom:.4rem;font-weight:800}
+.notif p{color:var(--mut)}
+.notif .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+#nstate{margin-top:.8rem;font-size:.9rem;color:var(--dim)}
+.mut{color:var(--mut)}
+#notes{max-width:52rem;margin-top:1.2rem}
+#notes h3{margin-bottom:.5rem;font-size:1.05rem}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;color:var(--mut)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(15,26,20,.92);backdrop-filter:blur(10px);border:1px solid var(--line2);color:var(--tx);padding:.8rem 1.3rem;border-radius:6px;max-width:92vw;text-align:center;
+  transition:opacity .3s,transform .3s;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Pied de page ---------- */
+footer{position:relative;background:#030504;border-top:1px solid var(--line);padding:2.4rem 0 calc(2.4rem + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:.9rem}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:repeating-linear-gradient(90deg,var(--emerald) 0 24px,#1f9a56 24px 48px,#15291c 48px 72px);opacity:.8}
+footer .fl{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+footer .fl a{color:var(--mut)}
+footer .fl a:hover{color:var(--emerald-soft)}
+footer .copy{color:var(--dim)}
+
+/* ---------- Responsive ---------- */
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .feat{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .hero{text-align:center}
+  .hero h1{margin-left:auto;margin-right:auto}
+  .hero .cta{justify-content:center}
+  .sub{margin-left:auto;margin-right:auto}
+  .badge{margin:0 auto}
+  .hero .logo{margin:1.2rem auto 1rem}
+  .scene{height:280px;order:-1}
+  .cluster{transform:rotateX(-18deg) rotateY(-32deg) scale(.82)}
+  @keyframes float{0%,100%{transform:rotateX(-18deg) rotateY(-32deg) scale(.82) translateY(0)}50%{transform:rotateX(-18deg) rotateY(-26deg) scale(.82) translateY(-12px)}}
+}
+@media (max-width:640px){
+  nav a.l{display:none}
+  .bar{min-height:3.6rem}
+  .os .btns{margin-left:0;width:100%}
+  .os .btns .btn{flex:1}
+  .btn.big{width:100%}
+  .cta .btn{width:100%}
+  .faq{padding:.2rem 1rem}
+  .card{padding:1.3rem}
+  .os.me::after{font-size:.64rem}
+}
+@media (max-width:359px){h1{font-size:1.9rem}}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  #fx{display:none}
+}
+/* ===== Refonte v2 : blocs sans chevauchement, aucune décoration ===== */
+#fx,.orb,.scene::before,.world-scanline{display:none!important}
+body{background:#050806!important}
+header{background:#050806!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header::after{display:none!important}
+.cube{width:120px;height:120px}
+.cube.c1{left:0;top:120px}
+.cube.c2{left:120px;top:120px}
+.cube.c3{left:0;top:0}
+.rv{opacity:1!important;transform:none!important}
+.cube.solvarix .f{background:radial-gradient(circle at 30% 20%,#2a1a33 0,#160c1d 60%,#0e0814 100%);border:1px solid #05030a;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.cube.solvarix .f::before{display:block!important;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 3px,transparent 3px 6px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 3px,transparent 3px 6px)!important;inset:0}
+.cube.solvarix .f::after{content:"";position:absolute;inset:12%;background:url(/img/solvarix-face.svg) center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(107,255,31,.7))}
+.cube.solvarix .top::after{inset:10%}/* ===== Blocs v4 : alignés, minerai émeraude lisible, glyphe Solvarix plus grand ===== */
+.cluster{transform:rotateX(-24deg) rotateY(-36deg)}
+.cube{width:120px;height:120px}
+.cube.c1{left:0;top:120px}
+.cube.c2{left:120px;top:120px}
+.cube.c3{left:0;top:0}
+.cube.ore .f{background:
+  radial-gradient(circle at 24% 30%,#3ddc84 0 6px,transparent 7px),
+  radial-gradient(circle at 70% 22%,#2fbf6e 0 5px,transparent 6px),
+  radial-gradient(circle at 56% 72%,#3ddc84 0 7px,transparent 8px),
+  radial-gradient(circle at 20% 80%,#a6ffcb 0 3px,transparent 4px),
+  linear-gradient(135deg,#2b3340,#1a2029)!important;
+  border:1px solid #0d1117}
+.cube.ore .f::before,.cube.ore .f::after{display:none!important}
+.cube.solvarix .f::after{inset:6%!important;filter:drop-shadow(0 0 6px rgba(107,255,31,.9))!important}
+.cube.solvarix .top::after{inset:4%!important}/* ===== v5 : vrais blocs pixel-art, bloc glitch, fond animé, compteur ===== */
+.cluster{transform:rotateX(-24deg) rotateY(-36deg)}
+.cube .f{image-rendering:pixelated;background-size:100% 100%!important;border:0!important;box-shadow:none!important}
+.cube .f::before,.cube .f::after{display:none!important}
+.cube.grass .top{background:url(/img/blocks/grass_top.png) center!important;filter:brightness(1.08)}
+.cube.grass .front,.cube.grass .back{background:url(/img/blocks/grass_side.png) center!important;filter:brightness(.92)}
+.cube.grass .right{background:url(/img/blocks/grass_side.png) center!important;filter:brightness(.74)}
+.cube.grass .left{background:url(/img/blocks/grass_side.png) center!important;filter:brightness(.66)}
+.cube.grass .bottom{background:url(/img/blocks/dirt.png) center!important}
+.cube.solvarix .top{background:url(/img/blocks/solvarix.png) center!important;filter:brightness(1.1)}
+.cube.solvarix .front,.cube.solvarix .back{background:url(/img/blocks/solvarix.png) center!important;filter:brightness(.95)}
+.cube.solvarix .right{background:url(/img/blocks/solvarix.png) center!important;filter:brightness(.78)}
+.cube.solvarix .left{background:url(/img/blocks/solvarix.png) center!important;filter:brightness(.7)}
+.cube.solvarix .bottom{background:url(/img/blocks/solvarix.png) center!important}
+.cube.glitch .f{background:url(/img/blocks/missing.png) center!important}
+.cube.glitch .top{filter:brightness(1.08)}.cube.glitch .right{filter:brightness(.75)}.cube.glitch .left{filter:brightness(.68)}
+.cube.glitch{animation:glitchBlock 5s steps(1,end) infinite}
+@keyframes glitchBlock{
+  0%,84%,100%{transform:none;filter:none}
+  85%{transform:translate(-5px,1px) skewX(10deg);filter:hue-rotate(70deg) saturate(1.8)}
+  87%{transform:translate(6px,-2px) skewX(-8deg);filter:hue-rotate(-80deg) contrast(1.4)}
+  89%{transform:translate(-3px,3px);filter:invert(.2)}
+  91%{transform:translate(4px,0) skewX(4deg);filter:hue-rotate(150deg)}
+  93%{transform:none;filter:none}
+}
+body::before{animation:auroraShift 18s ease-in-out infinite alternate}
+.bits{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bits b{position:absolute;bottom:-24px;width:var(--s);height:var(--s);background:#3ddc84;box-shadow:0 0 12px rgba(61,220,132,.7);opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-110vh) rotate(160deg);opacity:0}}
+.strip .wrap{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}
+.strip .it{border-right:1px solid var(--line)!important}
+.strip .it:last-child{border-right:0!important}
+.os.me::after{content:attr(data-me)!important}
+@media (prefers-reduced-motion:reduce){.bits{display:none}.cube.glitch{animation:none}}/* ===== v6 : cubes 128px (multiple de 16), textures natives, glitch sur les faces ===== */
+.cluster{width:256px;height:256px}
+.cube{width:128px;height:128px}
+.cube.c1{left:0;top:128px}
+.cube.c2{left:128px;top:128px}
+.cube.c3{left:0;top:0}
+.cube .top{transform:rotateX(90deg) translateZ(64px)}
+.cube .front{transform:translateZ(64px)}
+.cube .right{transform:rotateY(90deg) translateZ(64px)}
+.cube .back{transform:rotateY(180deg) translateZ(64px)}
+.cube .left{transform:rotateY(-90deg) translateZ(64px)}
+.cube .bottom{transform:rotateX(-90deg) translateZ(64px)}
+.cube .f{image-rendering:pixelated;image-rendering:crisp-edges;-webkit-font-smoothing:none}
+.cube.glitch{animation:none!important}
+.cube.glitch .f{animation:glitchFace 5s steps(1,end) infinite}
+@keyframes glitchFace{
+  0%,84%,100%{translate:0 0;filter:none}
+  85%{translate:-5px 1px;filter:hue-rotate(70deg) saturate(1.8)}
+  87%{translate:6px -2px;filter:hue-rotate(-80deg) contrast(1.4)}
+  89%{translate:-3px 3px;filter:invert(.2)}
+  91%{translate:4px 0;filter:hue-rotate(150deg)}
+  93%{translate:0 0;filter:none}
+}
+.cube.glitch .top{filter:brightness(1.08)}.cube.glitch .right{filter:brightness(.75)}.cube.glitch .left{filter:brightness(.68)}
+@media (prefers-reduced-motion:reduce){.cube.glitch .f{animation:none}}/* v7 : une texture = une face */
+.cube .f.top,.cube .f.front,.cube .f.right,.cube .f.back,.cube .f.left,.cube .f.bottom{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important}
+/* ===== v8 : workflow, maquettes, onglets, versions, CTA final, pied de page, écrans adaptatifs ===== */
+body{font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:-.6rem 0 1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .85rem;border:1px solid var(--line2);border-radius:999px;background:rgba(15,26,20,.7);font-size:.82rem}
+.chip em{font-style:normal;color:var(--mut)}
+.chip b{color:var(--emerald-soft)}
+.chip.ok{color:var(--emerald-soft);border-color:rgba(61,220,132,.45)}
+.chip.ok::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+
+/* Menu mobile */
+.burger{display:none;margin-left:auto;width:2.9rem;height:2.9rem;border:1px solid var(--line2);border-radius:6px;background:rgba(15,26,20,.8);cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:1.3rem;height:2px;background:var(--tx);transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:flex;flex-direction:column;gap:.2rem;padding:.6rem clamp(18px,4vw,40px) 1.1rem;border-top:1px solid var(--line);background:rgba(5,8,6,.97)}
+.mnav[hidden]{display:none}
+.mnav a{padding:.9rem .4rem;color:var(--tx);border-bottom:1px solid var(--line);font-size:1.05rem}
+.mnav a.btn{margin-top:.8rem;border-bottom:0;color:#04110a}
+@media (min-width:641px){.mnav{display:none!important}}
+
+/* Workflow numéroté */
+#workflow .wrap{display:grid;gap:clamp(2.5rem,6vw,5rem)}
+.wf{display:grid;gap:1.6rem 3rem;align-items:center}
+.wf-n{display:inline-block;margin-bottom:.8rem;padding:.25rem .7rem;border:1px solid var(--line2);border-radius:999px;color:var(--emerald);font-size:.78rem;letter-spacing:.12em}
+.wf h3{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;margin-bottom:.7rem;font-weight:900}
+.wf p{color:var(--mut);max-width:34rem;font-size:1.02rem}
+@media (min-width:900px){.wf{grid-template-columns:1fr 1.1fr}.wf.rev .wf-text{order:2}}
+
+/* Maquettes du launcher (CSS pur) */
+.mock{border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#0a110d;box-shadow:0 30px 70px -30px rgba(61,220,132,.45),0 0 0 1px rgba(0,0,0,.4);max-width:520px;width:100%;margin-inline:auto}
+.mk-bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;background:#050806;border-bottom:1px solid var(--line)}
+.mk-bar i{width:.6rem;height:.6rem;border-radius:50%;background:#254232}
+.mk-bar span{margin-left:.5rem;font-size:.72rem;color:var(--dim)}
+.mk-body{display:grid;grid-template-columns:3.2rem 1fr;min-height:15.5rem}
+.mk-side{display:flex;flex-direction:column;gap:.6rem;padding:.8rem .6rem;background:#07100b;border-right:1px solid var(--line)}
+.mk-side b{height:1.6rem;border-radius:4px;background:#12261a}
+.mk-side b.on{background:linear-gradient(180deg,#4fe593,#1f9a56);box-shadow:0 0 14px rgba(61,220,132,.5)}
+.mk-main{padding:1rem;display:flex;flex-direction:column;gap:.7rem;justify-content:center}
+.mk-row{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:6px;background:#0f1a14}
+.mk-row.on{border-color:rgba(61,220,132,.55);background:#15291c}
+.mk-row strong{display:block;font-size:.9rem}
+.mk-row small{color:var(--mut);font-size:.74rem}
+.mk-ic{width:2.2rem;height:2.2rem;border-radius:4px;flex:none;image-rendering:pixelated;background-size:100% 100%}
+.mk-ic.g{background-image:url(/img/blocks/grass_side.png)}
+.mk-ic.e{background-image:url(/img/blocks/solvarix.png)}
+.mk-ic.s{background-image:url(/img/blocks/dirt.png)}
+.mk-hero{flex:1;display:grid;place-items:center;border-radius:6px;min-height:6.5rem;background:linear-gradient(180deg,rgba(61,220,132,.18),rgba(15,26,20,.4)),url(/img/blocks/grass_top.png) center/48px;image-rendering:pixelated;border:1px solid var(--line)}
+.mk-hero span{padding:.25rem .6rem;border-radius:999px;background:rgba(5,8,6,.8);font-size:.72rem;color:var(--emerald-soft)}
+.mk-prog{height:.5rem;border-radius:99px;background:#12261a;overflow:hidden}
+.mk-prog i{display:block;height:100%;background:linear-gradient(90deg,#1f9a56,#7dffb0)}
+.mk-play{display:grid;place-items:center;height:2.8rem;border-radius:5px;background:linear-gradient(180deg,#4fe593,#1f9a56);color:#04110a;font-weight:900;letter-spacing:.06em;box-shadow:0 8px 22px -8px rgba(61,220,132,.7)}
+.mk-ver{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:#0f1a14}
+.mk-ver b{font-size:.95rem}
+.mk-ver u{width:.9rem;height:.9rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);text-decoration:none}
+.mk-ver u.d{background:#254232;box-shadow:none}
+.mock.phone{max-width:260px;border-radius:34px;padding:.7rem;background:#050806;border:2px solid #1f3d28}
+.ph{border-radius:26px;overflow:hidden;background:#07100b;border:1px solid var(--line)}
+.ph-scr{position:relative;height:10.5rem;background:linear-gradient(180deg,#14402a 0 55%,#3a2a1a 55% 100%);overflow:hidden}
+.ph-scr .sk{position:absolute;top:1rem;right:1.2rem;width:1.6rem;height:1.6rem;background:#f5ffb0;box-shadow:0 0 18px #f5ffb0}
+.ph-scr .gr{position:absolute;left:0;right:0;top:55%;height:.9rem;background:url(/img/blocks/grass_top.png) 0 0/28px;image-rendering:pixelated}
+.ph-scr .bl{position:absolute;left:1.4rem;bottom:1rem;width:3.2rem;height:3.2rem;background:url(/img/blocks/solvarix.png) center/100% 100%;image-rendering:pixelated;box-shadow:0 0 0 2px #000}
+.ph-ctl{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem 1.1rem}
+.joy{width:3.6rem;height:3.6rem;border-radius:50%;border:2px solid #2b6b40;display:grid;place-items:center}
+.joy b{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 14px var(--emerald)}
+.act{display:flex;gap:.6rem}
+.act b{width:2.1rem;height:2.1rem;border-radius:50%;background:#15291c;border:2px solid #2b6b40}
+
+/* Onglets plateforme */
+.ptabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem;padding:.35rem;border:1px solid var(--line);border-radius:10px;background:rgba(10,17,13,.7);width:fit-content;max-width:100%}
+.ptabs button{min-height:2.6rem;padding:.4rem 1.1rem;border:0;border-radius:7px;background:transparent;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.ptabs button:hover{color:var(--tx)}
+.ptabs button[aria-selected=true]{background:linear-gradient(180deg,#4fe593,#1f9a56);color:#04110a;box-shadow:0 6px 18px -8px rgba(61,220,132,.7)}
+#dls .os[hidden]{display:none}
+
+/* Dernières versions */
+.news{display:grid;gap:1rem;grid-template-columns:1fr}
+.ncard{display:block;padding:1.3rem;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(21,41,28,.6),rgba(10,17,13,.85));color:var(--tx);transition:border-color .25s,transform .25s,box-shadow .25s}
+.ncard:hover{border-color:rgba(61,220,132,.5);transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(61,220,132,.5);color:var(--tx)}
+.ntop{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.ntop b{font-size:1.05rem}
+.ntop time{margin-left:auto;color:var(--dim);font-size:.8rem}
+.flag{padding:.15rem .55rem;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.45);color:var(--emerald-soft);font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ncard p{color:var(--mut);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:760px){.news{grid-template-columns:repeat(3,1fr)}}
+
+/* Appel à l'action final */
+.final-box{padding:clamp(2rem,5vw,3.6rem);text-align:center;border:1px solid rgba(61,220,132,.35);border-radius:14px;background:radial-gradient(70% 90% at 50% 0%,rgba(61,220,132,.22),transparent 70%),linear-gradient(180deg,rgba(21,41,28,.8),rgba(10,17,13,.95));box-shadow:0 40px 90px -50px rgba(61,220,132,.6)}
+.final-box h2{margin-inline:auto}
+.final-box .lead{margin:0 auto 1.8rem}
+.final-btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+
+/* Pied de page */
+.fgrid{display:grid;gap:2rem 2.5rem;grid-template-columns:1fr 1fr}
+.fgrid h4{margin-bottom:.8rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
+.fgrid a{display:block;padding:.3rem 0;color:var(--mut)}
+.fgrid a:hover{color:var(--emerald-soft)}
+.fbrand{grid-column:1/-1}
+.fbrand .brand{margin-bottom:.8rem}
+.fbrand p{max-width:30rem;color:var(--dim);font-size:.9rem}
+footer .copy{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.8rem}
+@media (min-width:860px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1fr}.fbrand{grid-column:auto}}
+
+/* ===== Écrans adaptatifs ===== */
+/* très grands écrans : on agrandit tout (texte, espaces, conteneur) */
+@media (min-width:1920px){html{font-size:112.5%}.wrap{max-width:1360px}}
+@media (min-width:2560px){html{font-size:137.5%}.wrap{max-width:1500px}}
+@media (min-width:3440px){html{font-size:175%}.wrap{max-width:1600px}}
+/* portables et petits bureaux */
+@media (min-width:901px) and (max-width:1180px){.hero-grid{gap:2rem}.scene{height:340px}.cluster{transform:rotateX(-24deg) rotateY(-36deg) scale(.86)}}
+/* tablettes */
+@media (min-width:641px) and (max-width:899px){.scene{height:320px}.hero h1{font-size:clamp(2.2rem,6vw,3rem)}.feat{grid-template-columns:repeat(2,1fr)}.wf-vis{order:2}}
+/* téléphones */
+@media (max-width:640px){
+  .burger{display:flex}
+  header .bar nav{display:none}
+  .bar{padding-block:.35rem}
+  .hero{padding-top:1.6rem}
+  .chips{justify-content:center}
+  .final-btns .btn{width:100%}
+  .ptabs{width:100%}.ptabs button{flex:1 1 40%}
+  .wf{gap:1.2rem}
+  .mock{max-width:100%}
+  .strip .wrap{grid-template-columns:repeat(2,1fr)!important}
+  .strip .it{border-right:0!important;border-bottom:1px solid var(--line)}
+  .ncard{padding:1.1rem}
+}
+@media (max-width:380px){.fgrid{grid-template-columns:1fr}.scene{height:230px}.chip{font-size:.74rem}}
+/* mode paysage sur téléphone : peu de hauteur */
+@media (max-height:520px) and (orientation:landscape){.hero{padding:1.2rem 0 1.6rem}.scene{height:210px}.hero h1{font-size:clamp(1.6rem,4.5vw,2.4rem)}section{padding-block:2.4rem}}
+/* écrans tactiles : cibles plus grandes, pas d'effets de survol */
+@media (hover:none){.btn,.ptabs button,.mnav a{min-height:3rem}.card{transform:none!important}.btn:hover{transform:none}}
+body.menu-open{overflow:hidden}.mnav select.lang{margin-top:.8rem;min-height:3rem;width:100%;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="bits" aria-hidden="true"><b style="left:9%;--s:9px;--t:17s;--d:-2s"></b><b style="left:15%;--s:12px;--t:20s;--d:-4s"></b><b style="left:21%;--s:15px;--t:23s;--d:-6s"></b><b style="left:27%;--s:6px;--t:26s;--d:-8s"></b><b style="left:33%;--s:9px;--t:14s;--d:-10s"></b><b style="left:39%;--s:12px;--t:17s;--d:-12s"></b><b style="left:45%;--s:15px;--t:20s;--d:-14s"></b><b style="left:51%;--s:6px;--t:23s;--d:-16s"></b><b style="left:57%;--s:9px;--t:26s;--d:-18s"></b><b style="left:63%;--s:12px;--t:14s;--d:-20s"></b><b style="left:69%;--s:15px;--t:17s;--d:-22s"></b><b style="left:75%;--s:6px;--t:20s;--d:-24s"></b><b style="left:81%;--s:9px;--t:23s;--d:-26s"></b><b style="left:87%;--s:12px;--t:26s;--d:-28s"></b><b style="left:93%;--s:15px;--t:14s;--d:-30s"></b><b style="left:2%;--s:6px;--t:17s;--d:-32s"></b></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="./img/logo-192.png" alt="" width="34" height="34"><span>Solvarix<b>Launcher</b></span></a>
+    <nav>
+      <a class="l" href="#fonctions" data-i18n="navFeatures">Fonctions</a>
+      <a class="l" href="#comment" data-i18n="navHow">Démarrer</a>
+      <a class="l" href="#faq" data-i18n="navFaq">FAQ</a>
+      <a class="l" href="./versions" data-i18n="navVersions">Versions</a>
+      <select class="lang" aria-label="Language"></select>
+      <a class="btn sm" href="#telecharger" data-i18n="navDownload">Télécharger</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#fonctions" data-i18n="navFeatures">Fonctions</a>
+    <a href="#workflow" data-i18n="wfEye">Workflow</a>
+    <a href="#comment" data-i18n="navHow">Démarrer</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+    <a href="./versions" data-i18n="navVersions">Versions</a>
+    <select class="lang" aria-label="Language"></select>
+    <a class="btn" href="#telecharger" data-i18n="navDownload">Télécharger</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i></i><span data-i18n="badge">Launcher Minecraft Java · gratuit</span></span>
+        <img class="logo" src="./img/logo-192.png" alt="Logo SolvarixLauncher" data-i18n-attr="alt:logoAlt" width="68" height="68" fetchpriority="high">
+        <h1 data-i18n="h1">Un launcher Minecraft pour tes mods et ton serveur</h1>
+        <p class="sub" id="sub" data-i18n="sub">Mods, instances, serveur modé et mise à jour automatique. Pour Windows, Linux et macOS.</p>
+        <div class="chips"><span class="chip"><em data-i18n="verLabel">Dernière version</em><b id="verTag">…</b></span><span class="chip ok" data-i18n="verReady">Prêt à jouer</span></div>
+        <div class="cta">
+          <a class="btn big" id="main" href="#telecharger"><span class="ico" id="mainico" style="--i:url(img/os/windows.svg)"></span><span id="maintxt">Télécharger</span></a>
+          <a class="btn alt big" href="#fonctions" data-i18n="ctaFeat">Découvrir les fonctions</a>
+        </div>
+        <p class="meta" id="meta">Recherche de la version la plus récente…</p>
+        <p id="mobnote" data-i18n="mobnote">Le launcher s’installe sur ordinateur : ouvre cette page depuis ton PC ou ton Mac.</p>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="cluster"><div class="cube grass c1"><div class="f top"></div><div class="f front"></div><div class="f right"></div><div class="f back"></div><div class="f left"></div><div class="f bottom"></div></div><div class="cube glitch c2"><div class="f top"></div><div class="f front"></div><div class="f right"></div><div class="f back"></div><div class="f left"></div><div class="f bottom"></div></div><div class="cube solvarix c3"><div class="f top"></div><div class="f front"></div><div class="f right"></div><div class="f back"></div><div class="f left"></div><div class="f bottom"></div></div></div>
+        </div>
+    </div>
+  </div>
+
+  <div class="strip rv">
+    <div class="wrap">
+      <div class="it"><b>3</b><span data-i18n="stSys">systèmes</span></div>
+      <div class="it"><b>100%</b><span data-i18n="stFree">gratuit</span></div>
+      <div class="it"><b>0</b><span data-i18n="stAds">pub, zéro pisteur</span></div>
+      <div class="it"><b>Auto</b><span data-i18n="stUpd">mises à jour</span></div>
+      <div class="it"><b id="dlc">…</b><span data-i18n="statDl">téléchargements</span></div>
+      <div class="it"><b id="relc">…</b><span data-i18n="stRel">versions publiées</span></div>
+    </div>
+  </div>
+
+  <section id="fonctions">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="navFeatures">Fonctions</span>
+        <h2 data-i18n="featTitle">Ce que le launcher <em>sait faire</em></h2>
+        <p class="lead" data-i18n="featLead">Tout ce qu’il faut pour jouer, moddé ou en vanilla, sans jongler entre plusieurs outils.</p>
+      </div>
+      <div class="feat">
+        <div class="card rv" style="--d:0ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div><h3 data-i18n="f1t">Mods, packs et shaders</h3><p data-i18n="f1p">Installe mods, resource packs, shaders et skins sans quitter le launcher.</p></div>
+        <div class="card rv" style="--d:80ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><h3 data-i18n="f2t">Instances sur mesure</h3><p data-i18n="f2p">Version, loader, mémoire (RAM), arguments JVM et sauvegarde des mondes pour chaque instance.</p></div>
+        <div class="card rv" style="--d:160ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 18h.01"/></svg></div><h3 data-i18n="f3t">Serveur modé</h3><p data-i18n="f3p">Rejoins ton serveur modé : le launcher met le jeu à jour avant de le lancer.</p></div>
+        <div class="card rv" style="--d:0ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3 data-i18n="f4t">Mise à jour automatique</h3><p data-i18n="f4p">Le launcher se met à jour tout seul au démarrage, et te prévient quand une version sort.</p></div>
+        <div class="card rv" style="--d:80ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3 data-i18n="f5t">Boost FPS</h3><p data-i18n="f5p">Réglages de performances et profils JVM pour un jeu plus fluide.</p></div>
+        <div class="card rv" style="--d:160ms"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3 data-i18n="f6t">Thèmes de couleur</h3><p data-i18n="f6p">Choisis ta couleur d’accent : le fond et l’interface s’adaptent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow" data-i18n="wfEye">Le workflow Solvarix</span><h2 data-i18n="wfTitle">Tout ce dont tes mondes ont besoin.</h2><p class="lead" data-i18n="wfLead"></p></div>
+      <div class="wf  rv"><div class="wf-text"><span class="wf-n">01 / 04</span><h3 data-i18n="wf1t"></h3><p data-i18n="wf1p"></p></div><div class="wf-vis"><div class="mock" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><span>SolvarixLauncher</span></div><div class="mk-body"><div class="mk-side"><b></b><b class="on"></b><b></b><b></b></div><div class="mk-main"><div class="mk-row on"><span class="mk-ic g"></span><div><strong>Survival</strong><small>26.2 · Vanilla</small></div></div><div class="mk-row"><span class="mk-ic e"></span><div><strong>PvP Mods</strong><small>26.2 · Fabric</small></div></div><div class="mk-row"><span class="mk-ic s"></span><div><strong>Creative</strong><small>1.21.4 · NeoForge</small></div></div></div></div></div></div></div>
+      <div class="wf rev rv"><div class="wf-text"><span class="wf-n">02 / 04</span><h3 data-i18n="wf2t"></h3><p data-i18n="wf2p"></p></div><div class="wf-vis"><div class="mock" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><span>SolvarixLauncher</span></div><div class="mk-body"><div class="mk-side"><b class="on"></b><b></b><b></b><b></b></div><div class="mk-main"><div class="mk-hero"><span>26.2 · Fabric · 48 mods</span></div><div class="mk-prog"><i style="width:100%"></i></div><div class="mk-play"><span data-i18n="mkPlay">Jouer</span></div></div></div></div></div></div>
+      <div class="wf  rv"><div class="wf-text"><span class="wf-n">03 / 04</span><h3 data-i18n="wf3t"></h3><p data-i18n="wf3p"></p></div><div class="wf-vis"><div class="mock phone" aria-hidden="true"><div class="ph"><div class="ph-scr"><i class="sk"></i><i class="gr"></i><i class="bl"></i></div><div class="ph-ctl"><span class="joy"><b></b></span><span class="act"><b></b><b></b></span></div></div></div></div></div>
+      <div class="wf rev rv"><div class="wf-text"><span class="wf-n">04 / 04</span><h3 data-i18n="wf4t"></h3><p data-i18n="wf4p"></p></div><div class="wf-vis"><div class="mock" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><span>SolvarixLauncher</span></div><div class="mk-body"><div class="mk-side"><b></b><b></b><b></b><b class="on"></b></div><div class="mk-main"><div class="mk-ver"><b>26.12.8</b><u></u></div><div class="mk-ver"><b>26.12.7</b><u class="d"></u></div><div class="mk-ver"><b>26.12.6</b><u class="d"></u></div></div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="comment" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="navHow">Démarrer</span>
+        <h2 data-i18n="howTitle">Pour <em>commencer</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step rv" style="--d:0ms"><h3 data-i18n="st1h">Télécharge</h3><p data-i18n="s1p">Choisis ta version pour Windows, Linux ou macOS : c’est gratuit.</p></div>
+        <div class="step rv" style="--d:100ms"><h3 data-i18n="st2h">Crée ton instance</h3><p data-i18n="s2p">Choisis la version et le loader, puis ajoute mods, shaders et packs.</p></div>
+        <div class="step rv" style="--d:200ms"><h3 data-i18n="st3h">Joue</h3><p data-i18n="s3p">Un clic sur Jouer : le launcher prépare tout et rejoint ton serveur modé si tu veux.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="confiance" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="eyTrust">Confiance</span>
+        <h2 data-i18n="trTitle">Ici, tu es <em>chez toi</em></h2>
+        <p class="lead" data-i18n="trLead">Un launcher propre et sans surprise. Voilà ce que tu peux vérifier toi-même.</p>
+      </div>
+      <div class="trust">
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h3 data-i18n="tr1t">Gratuit, sans compte</h3><p data-i18n="tr1p">Tu télécharges et tu joues. Aucun compte Solvarix à créer.</p></div></div>
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></span><div><h3 data-i18n="tr2t">Pas de pub, pas de pisteur</h3><p data-i18n="tr2p">Ce site n’affiche aucune publicité et n’embarque aucun outil de suivi.</p></div></div>
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3 data-i18n="tr3t">Connexion officielle</h3><p data-i18n="tr3p">Dans le launcher, ton compte passe par Microsoft. Ton mot de passe n’y est jamais saisi.</p></div></div>
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><h3 data-i18n="tr4t">Notifications : ton choix</h3><p data-i18n="tr4p">Tu n’en reçois que si tu les actives, et tu peux les couper quand tu veux.</p></div></div>
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><div><h3 data-i18n="tr5t">Historique public</h3><p data-i18n="tr5p">Chaque version est listée avec ses nouveautés sur la page Versions.</p></div></div>
+        <div class="rv"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span><div><h3 data-i18n="tr6t">Un avertissement à l’installation ?</h3><p data-i18n="tr6p">Windows ou macOS peut en afficher un. La FAQ explique quoi faire, pas à pas.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow" data-i18n="newsEye">Actualités</span><h2 data-i18n="newsTitle">Dernières versions</h2></div>
+      <div class="news" id="newsList"></div>
+      <p class="notes" style="margin-top:1.4rem"><a href="./versions" data-i18n="vH1">Toutes les versions</a></p>
+    </div>
+  </section>
+
+  <section id="telecharger">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="eyDl">Téléchargement</span>
+        <h2 data-i18n="dlTitle">Télécharger <em>SolvarixLauncher</em></h2>
+        <p class="lead" data-i18n="dlLead">Gratuit, sur Windows, Linux et macOS.</p>
+      </div>
+      <div class="ptabs" id="ptabs" role="tablist"></div>
+      <div id="dls"></div>
+      <div id="ldr" hidden><h3 data-i18n="ldrTitle">Loader Solvarix seul</h3><p class="lead" data-i18n="ldrLead"></p><div id="ldrbtns"></div></div>
+      <div class="notes">
+        <p data-i18n-html="nAll"><a href="./versions" data-i18n="vH1">Toutes les versions</a> : télécharge une ancienne version, avec les nouveautés de chacune.</p>
+        <p id="extras" data-i18n-html="extras"><a href="./apk">Application Android (APK)</a> · <a href="./loader">Loader Solvarix (BETA)</a> : pilote le launcher depuis ton téléphone, ou installe le loader sans le launcher.</p>
+        <p data-i18n-html="nWin"><b>Windows 10/11</b> : l’installateur place SolvarixLauncher dans ton menu Démarrer et crée automatiquement un raccourci sur le bureau. Si SmartScreen s’affiche, clique sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+        <p data-i18n-html="nMac"><b>macOS</b> : au premier lancement, clic droit sur l’application puis « Ouvrir ».</p>
+        <p data-i18n-html="nLinux"><b>Linux</b> : deux fichiers pour les PC 64 bits : l’archive <code>x86_64</code> au format <code>.tar.gz</code> (rends le binaire exécutable avec <code>chmod +x</code> puis lance-le) ou le paquet <code>amd64</code> au format <code>.deb</code> pour Debian / Ubuntu (<code>sudo apt install ./fichier.deb</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demarrage" class="qs-sec">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="dmEy">Démarrage</span>
+        <h2 data-i18n="dmH">Prêt en 3 étapes</h2>
+      </div>
+      <ol class="qs-steps">
+        <li><b data-i18n="dmS1">Télécharge</b><span data-i18n="dmD1">Choisis ton système ci-dessus. L'installateur fait le reste.</span></li>
+        <li><b data-i18n="dmS2">Crée une instance</b><span data-i18n="dmD2">Choisis la version de Minecraft et ajoute tes mods.</span></li>
+        <li><b data-i18n="dmS3">Joue</b><span data-i18n="dmD3">Un clic sur JOUER : le launcher met tout à jour tout seul.</span></li>
+      </ol>
+    </div>
+    <style>
+      .qs-sec{padding-top:clamp(2.5rem,6vw,4rem)}
+      .qs-steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;counter-reset:q;grid-template-columns:1fr}
+      .qs-steps li{counter-increment:q;position:relative;padding:1.1rem 1.1rem 1.1rem 3.8rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+      .qs-steps li::before{content:counter(q);position:absolute;left:1rem;top:1rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(45,184,104,.16);color:var(--ac2,#6fdc97)}
+      .qs-steps b{display:block;margin-bottom:.2rem}
+      .qs-steps span{color:var(--mut,#9d9daa);font-size:.95rem;overflow-wrap:anywhere}
+      @media (min-width:641px){.qs-steps{grid-template-columns:repeat(3,1fr)}}
+      @media (max-width:640px){.qs-steps li{padding:1rem 1rem 1rem 3.5rem}}
+    </style>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i18n="navFaq">FAQ</span>
+        <h2 data-i18n="faqTitle">Questions <em>fréquentes</em></h2>
+      </div>
+      <div class="faq rv">
+        <details><summary data-i18n="faq1q">SolvarixLauncher est-il gratuit ?</summary><p data-i18n="faq1a">Oui, SolvarixLauncher est gratuit et disponible pour Windows, Linux et macOS.</p></details>
+        <details><summary data-i18n="faq2q">Comment installer des mods, des shaders ou des packs de ressources ?</summary><p data-i18n="faq2a">Crée une instance, choisis la version de Minecraft et le loader, puis ajoute mods, shaders et packs de ressources sans quitter le launcher.</p></details>
+        <details><summary data-i18n="faq3q">Comment SolvarixLauncher se met-il à jour ?</summary><p data-i18n="faq3a">Le launcher se met à jour tout seul au démarrage. Le site peut aussi t’envoyer une notification dès qu’une nouvelle version sort, même quand il est fermé.</p></details>
+        <details><summary data-i18n="faq4q">Comment être prévenu d’une nouvelle version ?</summary><p data-i18n="faq4a">Active les notifications juste en dessous : tu reçois une alerte sur ton appareil à chaque nouvelle version, sans garder le site ouvert.</p></details>
+        <details><summary data-i18n="faq5q">Windows ou macOS bloque l’installation, que faire ?</summary><p data-i18n="faq5a">Sous Windows, si SmartScreen s’affiche, clique sur « Informations complémentaires » puis « Exécuter quand même ». Sous macOS, fais un clic droit sur l’application puis « Ouvrir ».</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="pret">
+    <div class="wrap">
+      <div class="final-box rv">
+        <h2 data-i18n="ctaFTitle">Prêt quand tu l’es.</h2>
+        <p class="lead" data-i18n="ctaFLead">Un launcher Minecraft simple, gratuit et riche en fonctionnalités.</p>
+        <div class="final-btns"><a class="btn big" id="ctaWin" href="#telecharger">Windows</a><a class="btn alt big" id="ctaMac" href="#telecharger">macOS</a><a class="btn alt big" id="ctaLin" href="#telecharger">Linux</a><a class="btn alt big" href="./apk">Android</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="alertes">
+    <div class="wrap">
+      <div class="notif rv" id="nbox">
+        <h3 data-i18n="alTitle">Être prévenu des nouvelles versions</h3>
+        <p data-i18n-html="alText">Active les notifications : tu reçois une alerte sur ton appareil dès qu’une version sort, <b>même quand le site est fermé</b>.</p>
+        <div class="row"><button class="btn sm" id="notif" type="button" data-i18n="btnNotifOff">Activer les notifications</button><button class="btn alt sm" id="ntest" type="button" hidden data-i18n="alTest">Envoyer un test</button></div>
+        <p class="mut" id="nstate"></p>
+      </div>
+      <div class="notif" id="notes" hidden>
+        <h3 data-i18n="whatsNew">Nouveautés</h3>
+        <pre id="body"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="brand" href="#top"><img src="./img/logo-192.png" alt="" width="34" height="34"><span>Solvarix<b>Launcher</b></span></a><p data-i18n="sub">Mods, instances, serveur modé et mise à jour automatique. Pour Windows, Linux et macOS.</p></div>
+      <div><h4 data-i18n="colExplore">Explorer</h4><a href="#fonctions" data-i18n="navFeatures">Fonctions</a><a href="#workflow" data-i18n="wfEye">Workflow</a><a href="#faq" data-i18n="navFaq">FAQ</a><a href="./versions" data-i18n="navVersions">Versions</a></div>
+      <div><h4 data-i18n="navDownload">Télécharger</h4><a href="#telecharger">Windows</a><a href="#telecharger">macOS</a><a href="#telecharger">Linux</a><a href="./apk">Android</a></div>
+      <div><h4 data-i18n="colRes">Ressources</h4><a href="./apk" data-i18n="apkH1">Application Android</a><a href="./loader">Loader Solvarix</a><a href="./versions" data-i18n="whatsNew">Nouveautés</a></div>
+    </div>
+    <p class="copy" data-i18n="disclaim">Ce n’est pas un produit Minecraft officiel. Non approuvé par Mojang ni par Microsoft.</p>
+  </div>
+</footer>
+
+<script src="./i18n.js"></script>
+<script>
+const API="/api/latest";
+const $=id=>document.getElementById(id);
+const OSES=[["windows","Windows"],["linux","Linux"],["macos","macOS"]];
+let REL=null;
+function metaText(){
+const m=$("meta");
+if(!REL){m.textContent=i18n.t("searching");return}
+const dl=typeof REL.total_downloads==="number"?REL.total_downloads:Object.values(REL.assets||{}).reduce((n,a)=>n+(a.download_count||0),0);
+m.textContent=[REL.tag_name,i18n.t("published",{date:i18n.date(REL.published_at)}),dl?i18n.t("dlCount",{n:i18n.num(dl)}):""].filter(Boolean).join(", ");
+}
+
+// texte d'accroche de la version courante (lu dans la release). La couleur reste celle du thème Solvarix.
+function applyTheme(rel){
+  if(!rel)return;
+  if(rel.sub&&$("sub")&&i18n.lang()==="fr")$("sub").textContent=rel.sub;
+}
+function mobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}
+function mine(){const u=navigator.userAgent;if(mobile())return null;if(/Windows/i.test(u))return "windows";if(/Mac/i.test(u))return "macos";if(/Linux|X11|CrOS/i.test(u))return "linux";return "windows"}
+async function latest(){const r=await fetch(API);if(!r.ok)throw new Error(r.status);return r.json()}
+function size(b){return (b/1048576).toFixed(0)+" "+i18n.t("mb")}
+function osIcon(k){return "url(img/os/pixel-"+(k==="macos"?"macos":k)+".svg)"}
+function buttons(rel){
+  const box=$("dls"),me=mine();box.textContent="";
+  const list=OSES.slice().sort((a,b)=>(b[0]===me)-(a[0]===me));
+  for(const [k,name] of list){
+    const card=document.createElement("div");
+    card.className="os"+(k===me?" me":"");card.dataset.me=i18n.t("osMine");card.dataset.os=k;
+    const ic=document.createElement("span");ic.className="ico logo-os os-"+k;ic.style.setProperty("--i",osIcon(k));card.appendChild(ic);
+    const info=document.createElement("div");info.className="info";
+    const h=document.createElement("h3");h.textContent=name;info.appendChild(h);
+    const s=document.createElement("div");s.className="sz";info.appendChild(s);card.appendChild(info);
+    const bx=document.createElement("div");bx.className="btns";card.appendChild(bx);
+    const vs=k==="linux"?[["linux","x86_64 (.tar.gz)"],["linux_deb","amd64 (.deb)"]]:k==="windows"?[["windows_setup",i18n.t("setup")]]:[[k,i18n.t("dlBtn")]],sz=[];
+    vs.forEach(([ak,label],i)=>{
+      const va=rel&&rel.assets&&rel.assets[ak],b=document.createElement("a");
+      b.className="btn"+(k===me&&va&&i===0?"":" alt");b.textContent=label;bx.appendChild(b);
+      if(va){b.href=va.download_url;sz.push(size(va.size))}
+      else b.setAttribute("aria-disabled","true");
+    });
+    s.textContent=sz.length?sz.join(", "):(rel?i18n.t("soon"):"…");
+    box.appendChild(card);
+  }
+  {const card=document.createElement("div");card.className="os"+(/Android/i.test(navigator.userAgent)?" me":"");card.dataset.os="android";card.dataset.me=i18n.t("osMine");const ic=document.createElement("span");ic.className="ico logo-os";ic.style.setProperty("--i","url(img/os/pixel-android.svg)");card.appendChild(ic);const info=document.createElement("div");info.className="info";const hh=document.createElement("h3");hh.textContent="Android";info.appendChild(hh);const ss=document.createElement("div");ss.className="sz";ss.textContent="APK";info.appendChild(ss);card.appendChild(info);const bx=document.createElement("div");bx.className="btns";const ab=document.createElement("a");ab.className="btn";ab.href="./apk";ab.textContent=i18n.t("apkDl");bx.appendChild(ab);card.appendChild(bx);box.appendChild(card)}
+  if(window.buildTabs)window.buildTabs(me);
+  const m=$("main"),a=rel&&rel.assets&&me&&(me==="windows"?(rel.assets.windows_setup||rel.assets.windows):rel.assets[me]);
+  if(me){$("mainico").style.setProperty("--i",osIcon(me));$("maintxt").textContent=i18n.t("dlFor",{os:OSES.find(o=>o[0]===me)[1]})}
+  else{$("mainico").style.display="none";$("maintxt").textContent=i18n.t("dlSee");$("mobnote").style.display="block"}
+  m.href=a?a.download_url:"#telecharger";
+}
+// loader seul : n'apparaît que 10 jours après sa release (filtre côté serveur, /api/loader)
+(async()=>{try{
+  const r=await fetch("/api/loader");if(!r.ok)return;const d=await r.json();if(!d.available||!d.assets||!d.assets.length)return;
+  const box=$("ldrbtns");d.assets.forEach(x=>{const b=document.createElement("a");b.className="btn alt sm";b.href=x.url;b.textContent="Minecraft "+(x.mc||"")+" ("+size(x.size)+")";box.appendChild(b)});
+  $("ldr").hidden=false;
+}catch(e){}})();
+function show(rel){
+  REL=rel;metaText();
+  if(document.getElementById("dlc")){const n=typeof rel.total_downloads==="number"?rel.total_downloads:0;document.getElementById("dlc").textContent=i18n.num(n)}
+  buttons(rel);
+  if(rel.body){$("body").textContent=rel.body.replace(/\*\*/g,"").replace(/^#+\s*/gm,"");$("notes").hidden=false}
+}
+buttons(null);
+latest().then(rel=>{window.REL_VERSION=rel.tag_name;show(rel);applyTheme(rel);check(rel)}).catch(()=>{$("meta").textContent=i18n.t("readFail");buttons({assets:{}})});
+const KEY="solvarix_seen_tag";
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const CAN_NOTIF="Notification" in window&&"serviceWorker" in navigator;
+const CAN_PUSH=CAN_NOTIF&&"PushManager" in window;
+const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let tt;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
+function b64(s){const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))}
+const swReady=()=>navigator.serviceWorker.register("/sw.js").then(()=>navigator.serviceWorker.ready);
+async function getSub(){
+  if(!CAN_PUSH)return null;
+  try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}
+}
+async function subscribe(){
+  const r=await swReady();let s=await r.pushManager.getSubscription();
+  if(!s){
+    const {key}=await (await fetch("/api/push-key")).json();
+    if(!key)throw new Error("clé push absente");
+    s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
+  }
+  const res=await fetch("/api/push-subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:s.toJSON(),lang:i18n.lang()})});
+  if(!res.ok)throw new Error("enregistrement refusé");
+  return s;
+}
+async function unsubscribe(){
+  const s=await getSub();
+  safeSet("solvarix_local","0");if(s){fetch("/api/push-subscribe",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe()}
+}
+async function state(){
+  const b=$("notif"),t=$("nstate"),box=$("nbox"),test=$("ntest");
+  let on=false,lo=false;
+  if(!CAN_PUSH){
+    b.disabled=true;
+    t.textContent=IOS&&!STANDALONE?i18n.t("nIos")
+      :i18n.t("nNoPush");
+  }else if(Notification.permission==="denied"){
+    b.disabled=true;t.textContent=i18n.t("nDenied");
+  }else{
+    const sub=await getSub();on=Notification.permission==="granted"&&(!!sub||safeGet("solvarix_local")==="1");if(on&&!sub)lo=true;
+    b.disabled=false;
+    t.textContent=on?(lo?i18n.t("nLocal"):i18n.t("nOn")):"";
+  }
+  box.classList.toggle("on",on);
+  b.classList.toggle("ok",on);
+  b.textContent=i18n.t(on?"btnNotifOn":"btnNotifOff");
+  test.hidden=!on;
+  return on;
+}
+function notify(rel){
+  const t=i18n.t("nTitle",{tag:rel.tag_name});
+  const o={body:i18n.t("nBody"),icon:"/img/logo-192.png",tag:"solvarix-"+rel.tag_name,data:{url:"/#telecharger"}};
+  navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):new Notification(t,o));
+}
+// onglet ouvert : alerte locale (seulement si le push n'est pas actif, pour ne pas doubler)
+async function check(rel){
+  const seen=safeGet(KEY);
+  if(CAN_NOTIF&&Notification.permission==="granted"&&seen&&seen!==rel.tag_name&&!(await getSub()))notify(rel);
+  safeSet(KEY,rel.tag_name);
+}
+$("notif").onclick=async()=>{
+  if(!CAN_PUSH)return;
+  const b=$("notif");b.disabled=true;
+  try{
+    if(await state()){await unsubscribe();toast(i18n.t("tOff"))}
+    else{
+      const p=await Notification.requestPermission();
+      if(p==="granted"){try{await subscribe();safeSet("solvarix_local","0");toast(i18n.t("tOn"))}catch(e){safeSet("solvarix_local","1");toast(i18n.t("tOnLocal"))}}
+      else if(p==="denied")toast(i18n.t("tRefused"));
+    }
+  }catch(e){}
+  b.disabled=false;state();
+};
+$("ntest").onclick=()=>swReady().then(r=>r.showNotification("SolvarixLauncher",{body:i18n.t("nTest"),icon:"/img/logo-192.png",tag:"solvarix-test",data:{url:"/"}})).catch(()=>{});
+if("serviceWorker" in navigator)swReady().then(()=>{if(CAN_PUSH&&Notification.permission==="granted")subscribe().catch(()=>{});state()}).catch(()=>state());
+else state();
+setInterval(()=>latest().then(rel=>{window.REL_VERSION=rel.tag_name;show(rel);applyTheme(rel);check(rel)}).catch(()=>{}),10*60*1000);
+document.addEventListener("i18n",()=>{buttons(REL);metaText();state()});
+</script>
+
+<script>
+/* ===== Interface : menu mobile, onglets de plateforme, dernières versions ===== */
+(() => {
+  const $=id=>document.getElementById(id);
+  const burger=$("burger"),mnav=$("mnav");
+  if(burger&&mnav){
+    const close=()=>{mnav.hidden=true;burger.setAttribute("aria-expanded","false");document.body.classList.remove("menu-open")};
+    burger.addEventListener("click",()=>{const open=mnav.hidden;mnav.hidden=!open;burger.setAttribute("aria-expanded",String(open));document.body.classList.toggle("menu-open",open)});
+    mnav.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+    addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+    matchMedia("(min-width:641px)").addEventListener("change",e=>{if(e.matches)close()});
+  }
+  window.__tab=null;
+  window.buildTabs=function(me){
+    const t=$("ptabs");if(!t)return;
+    const list=[["windows","Windows"],["macos","macOS"],["linux","Linux"],["android","Android"]];
+    const cur=window.__tab||me||(/Android/i.test(navigator.userAgent)?"android":"windows");
+    t.textContent="";
+    for(const [k,n] of list){
+      const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=n;b.dataset.os=k;
+      b.setAttribute("aria-selected",k===cur?"true":"false");
+      b.addEventListener("click",()=>{window.__tab=k;window.buildTabs(me)});
+      t.appendChild(b);
+    }
+    document.querySelectorAll("#dls .os").forEach(c=>{c.hidden=c.dataset.os!==cur});
+  };
+  if(typeof buttons==="function")window.buildTabs(typeof mine==="function"?mine():null);
+
+  // version, compteurs et boutons finaux (réutilise show() du script principal)
+  const links=rel=>{
+    if(!rel)return;
+    if($("verTag"))$("verTag").textContent=rel.tag_name||"";
+    if($("relc"))$("relc").textContent=i18n.num(rel.releases||0);
+    const a=rel.assets||{},set=(id,x)=>{const e=$(id);if(e&&x)e.href=x.download_url};
+    set("ctaWin",a.windows_setup||a.windows);set("ctaMac",a.macos);set("ctaLin",a.linux);
+  };
+  if(typeof show==="function"){const orig=show;show=function(rel){orig(rel);links(rel)}}
+  const strip=s=>String(s||"").replace(/\*\*/g,"").replace(/`/g,"").replace(/^#+\s*/gm,"").replace(/^[-*]\s+/gm,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
+
+  // dernières versions (3 plus récentes)
+  let NEWS=null;
+  const renderNews=()=>{
+    const box=$("newsList");if(!box||!NEWS)return;
+    box.textContent="";
+    NEWS.forEach((v,i)=>{
+      const c=document.createElement("a");c.className="ncard rv in";c.href="./versions#"+v.tag;
+      const top=document.createElement("div");top.className="ntop";
+      const b=document.createElement("b");b.textContent=v.tag;top.appendChild(b);
+      if(i===0){const f=document.createElement("span");f.className="flag";f.textContent=i18n.t("vLatest");top.appendChild(f)}
+      const d=document.createElement("time");d.textContent=i18n.date(v.published_at);top.appendChild(d);
+      c.appendChild(top);
+      const lines=strip(v.notes).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+      const p=document.createElement("p");p.textContent=lines.join(" · ")||i18n.t("vNoNotes");c.appendChild(p);
+      box.appendChild(c);
+    });
+  };
+  fetch("/api/versions").then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.versions)){NEWS=j.versions.slice(0,3);renderNews()}}).catch(()=>{});
+  document.addEventListener("i18n",()=>{renderNews();if(typeof REL!=="undefined"&&REL)links(REL);window.buildTabs(typeof mine==="function"?mine():null)});
+
+  // apparition douce des blocs au défilement (sans bibliothèque)
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+  document.querySelectorAll(".rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
+})();
+</script>
+</body>
+</html>

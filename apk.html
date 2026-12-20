@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121213">
+<meta name="color-scheme" content="dark">
+<title data-i18n="apkPageTitle">Application Android – SolvarixLauncher</title>
+<meta name="description" content="Pilote ton launcher Solvarix depuis ton téléphone Android : lance Minecraft sur ton PC, installe des mods, suis le jeu à distance.">
+<link rel="canonical" href="https://solvarixlauncher.netlify.app/apk">
+<link rel="alternate" hreflang="fr" href="https://solvarixlauncher.netlify.app/apk?lang=fr">
+<link rel="alternate" hreflang="en" href="https://solvarixlauncher.netlify.app/apk?lang=en">
+<link rel="alternate" hreflang="es" href="https://solvarixlauncher.netlify.app/apk?lang=es">
+<link rel="alternate" hreflang="de" href="https://solvarixlauncher.netlify.app/apk?lang=de">
+<link rel="alternate" hreflang="pt" href="https://solvarixlauncher.netlify.app/apk?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://solvarixlauncher.netlify.app/apk">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/logo-192.png">
+<style>
+:root{--bg:#141415;--panel:#1c1c1e;--line:#34343a;--tx:#ececf0;--mut:#a0a0ab;--acrgb:45,184,104;--ac:#2db868;--ac2:#6fdc97;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.6 "Minecraft","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--ac2)}
+h1,h2,h3,h4,p,li,summary,pre{overflow-wrap:anywhere}
+code{background:rgba(255,255,255,.09);padding:1px 6px;font-size:.88em;word-break:break-all}
+.wrap{width:100%;max-width:55rem;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:3.6rem;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:700;font-size:1.1rem}
+.brand img{width:2rem;height:2rem}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a.l{color:var(--mut);text-decoration:none;padding:8px 10px}
+nav a.l:hover{color:var(--tx)}
+select.lang{background:var(--panel);color:var(--tx);border:1px solid var(--line);padding:7px 8px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.5rem;padding:.4rem 1rem;border:1px solid transparent;background:var(--ac);color:#fff;
+  font:inherit;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;text-align:center;max-width:100%}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:transparent;border-color:var(--line);color:var(--tx)}
+.btn.alt:hover{border-color:var(--mut)}
+.btn small{font-weight:400;opacity:.8}
+nav .btn{white-space:nowrap}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+main{padding:clamp(1.6rem,5vw,3rem) 0 2.5rem}
+h1{font-size:clamp(1.6rem,4.6vw,2.2rem);line-height:1.15;margin:0 0 .6rem}
+.lead{color:var(--mut);max-width:38rem;margin:0 0 1.6rem}
+#list{border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.4rem .9rem;flex-wrap:wrap;padding:.9rem 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--mut);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+.ver{font-weight:700;font-size:1.1rem}
+.flag{color:var(--ac2);font-size:.9rem}
+.flag.beta{color:var(--mut)}
+.date{color:var(--mut);font-size:.88rem}
+.body{padding:0 0 1.2rem}
+.dl{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.notes{padding-top:.2rem;color:#d6d6de;font-size:.95rem}
+.notes h4{margin:1rem 0 .4rem;font-size:1rem;color:var(--tx)}
+.notes p{margin:.5rem 0}
+.notes ul{margin:.4rem 0 .2rem;padding-left:1.3rem}
+.notes li{margin:.3rem 0}
+.notes b{color:var(--tx)}
+.empty{color:var(--mut)}
+.msg{color:var(--mut);padding:1.5rem 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap}
+footer a{color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:560px){nav a.l{display:none}}
+@media (max-width:420px){.bar{gap:8px}nav .btn{font-size:.85rem;padding:.3rem .7rem}select.lang{max-width:84px}}
+/* ===== Mobile (téléphone) ===== */
+@media (max-width:640px){
+  body{font-size:17px;line-height:1.65}
+  .lead,.date,.notes,.msg,.empty,footer{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .bar{flex-wrap:wrap;gap:0 10px;min-height:0;padding-top:8px;padding-bottom:0}
+  .bar::after{content:"";order:2;flex-basis:100%;height:0}
+  .brand{order:1;margin-right:auto;font-size:1.05rem}
+  nav{display:contents}
+  select.lang{order:2;min-height:2.5rem;max-width:7.5rem}
+  nav .btn{display:none}
+  nav a.l{display:block;order:3;flex:1 1 0;text-align:center;padding:12px 4px;margin-top:8px;border-top:1px solid var(--line);font-size:.95rem}
+  main{padding-top:1.4rem}
+  summary{min-height:3.2rem;align-items:center;padding:.8rem 0}
+  .dl .btn{flex:1 1 100%;min-height:3rem}
+  .notes{font-size:1rem}
+  footer .wrap{gap:.2rem 1.4rem}
+  footer a{padding:8px 0}
+}
+@media (min-width:1600px){html{font-size:18px}}
+@media (min-width:2200px){html{font-size:22px}}
+@media (min-width:3000px){html{font-size:28px}}
+</style>
+<link rel="preload" href="./img/minecraft.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./pixel-font.css">
+<link rel="stylesheet" href="./launcher-theme.css">
+</head>
+<body class="subpage apk-page">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="./img/logo-192.png" alt="" width="34" height="34"><span>SolvarixLauncher</span></a>
+    <nav>
+      <a class="l" href="./#fonctions" data-i18n="navFeatures">Fonctions</a>
+      <a class="l" href="./#faq" data-i18n="navFaq">FAQ</a>
+      <a class="l" href="./versions" data-i18n="navVersions">Versions</a>
+      <select class="lang" aria-label="Language"></select>
+      <a class="btn" href="./#telecharger" data-i18n="navDownload">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.apkcard{margin:1.4rem 0;padding:1.2rem;border:1px solid var(--line);background:var(--panel)}
+.apkcard h3{margin:0 0 .3rem}
+.apkcard .meta{color:var(--mut);font-size:.9rem;margin:.2rem 0 1rem}
+.apkcard .btn{min-height:3rem;font-size:1rem;padding:.5rem 1.4rem}
+.steps{padding-left:1.3rem;display:grid;gap:.55rem}
+h2{margin:2rem 0 .6rem;font-size:1.25rem}
+</style><main>
+  <div class="wrap">
+    <h1 data-i18n="apkH1">Application Android</h1>
+    <p class="lead" data-i18n="apkLead">Pilote Solvarix depuis ton téléphone : lance Minecraft sur ton PC, installe des mods, regarde l'état du jeu… L'application fonctionne à distance tant que Solvarix est ouvert sur ton PC.</p>
+
+    <div class="apkcard" id="dl"><p class="msg" data-i18n="latestSearch">Recherche de la dernière version…</p></div>
+
+    <h2 data-i18n="apkInstH">Installer l'application</h2>
+    <ol class="steps">
+      <li data-i18n-html="apkI1"><b>Télécharge l'APK</b> avec le bouton ci-dessus, directement sur ton téléphone.</li>
+      <li data-i18n-html="apkI2"><b>Ouvre le fichier téléchargé.</b> Android demande d'autoriser l'installation depuis ton navigateur : accepte (c'est normal pour une application qui n'est pas sur le Play Store).</li>
+      <li data-i18n-html="apkI3"><b>Ouvre Solvarix</b> sur le téléphone : l'écran de connexion s'affiche.</li>
+      <li data-i18n-html="apkI4"><b>Sur ton PC</b>, dans Solvarix : Paramètres > <i>Contrôle à distance (MCP)</i> > active le MCP et « Autoriser les appareils du réseau local ». Copie le <i>lien de connexion</i> et colle-le dans l'application.</li>
+    </ol>
+
+    <h2 data-i18n="apkKnowH">Ce qu'il faut savoir</h2>
+    <ul class="steps">
+      <li data-i18n-html="apkK1">Le PC doit être allumé, avec <b>Solvarix ouvert</b>.</li>
+      <li data-i18n-html="apkK2">Chez toi, tu peux utiliser le <b>même Wi-Fi</b> que le PC. En dehors, utilise l'accès Internet du launcher (ou <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a>).</li>
+      <li data-i18n-html="apkK3">L'application a <b>le même design</b> que le launcher : lancer ou arrêter le jeu, gérer les instances, les mods et les mondes, lire le journal, les actualités, les serveurs et les statistiques.</li>
+      <li data-i18n-html="apkK4"><b>Jouer depuis ton téléphone</b> : l'onglet Écran affiche la fenêtre de Minecraft (seulement elle) avec joystick, regard tactile et boutons d'action. L'image s'adapte à ta connexion.</li>
+      <li data-i18n-html="apkK5"><b>Sans Wi-Fi</b> : active « Accès depuis Internet » dans les Paramètres du launcher, puis utilise le lien de connexion Internet : ça marche en 4G/5G.</li>
+      <li data-i18n-html="apkK6"><b>Mises à jour automatiques</b> : l'application vérifie toute seule s'il existe une nouvelle version (publiée en même temps que celle du launcher) et te propose de l'installer.</li>
+      <li data-i18n-html="apkK7">Le lien de connexion contient ton jeton : ne le partage pas. Tu peux en générer un nouveau à tout moment dans les Paramètres du launcher.</li>
+    </ul>
+  </div>
+</main>
+
+<script src="./i18n.js"></script>
+<script>
+(async()=>{
+  const box=document.getElementById("dl");
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  let J=null,FAIL=false;
+  const render=()=>{
+    if(!J&&!FAIL)return;
+    if(!J||!J.available){box.innerHTML='<h3>'+esc(i18n.t("apkNoneT"))+'</h3><p class="meta">'+esc(i18n.t("apkNoneP"))+'</p><a class="btn alt" href="./versions">'+esc(i18n.t("apkAllVer"))+'</a>';return}
+    const mb=(J.size/1048576).toLocaleString(i18n.lang(),{minimumFractionDigits:1,maximumFractionDigits:1});
+    box.innerHTML='<h3>'+esc(i18n.t("apkCardT"))+'</h3><p class="meta">'+esc(i18n.t("apkVer",{v:String(J.tag).replace(/^v/,""),mb:mb,d:i18n.date(J.published_at)}))+'</p>'
+      +'<a class="btn" href="'+esc(J.download)+'">'+esc(i18n.t("apkDl"))+'</a> <a class="btn alt" href="./versions">'+esc(i18n.t("whatsNew"))+'</a>';
+  };
+  try{const r=await fetch("/api/apk");if(!r.ok)throw new Error(r.status);J=await r.json()}catch(e){FAIL=true}
+  render();
+  document.addEventListener("i18n",render);
+})();
+</script>
+</body>
+</html>
