@@ -1,0 +1,58 @@
+# Déploiement du site + API (Worker Cloudflare) depuis le dépôt public.
+# Le code source est lu dans le dépôt privé SolvarixLauncher (lecture seule, via SOLVARIX_GH_TOKEN).
+# Tourne ici, en dépôt public : pas de minutes Actions consommées.
+# - Chaque jour à 03h00 UTC : redéploie seulement si site/, worker.js ou wrangler.toml ont changé dans les 25 dernières heures.
+# - Lancement manuel possible : Actions → "Déployer le site" → "Run workflow".
+name: Déployer le site
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire le code depuis le dépôt privé (lecture seule)
+        uses: actions/checkout@v4
+        with:
+          repository: lilyandu56/SolvarixLauncher
+          token: ${{ secrets.SOLVARIX_GH_TOKEN }}
+          path: src
+          fetch-depth: 0
+
+      - name: Vérifier si le site a changé (25 dernières heures)
+        id: check
+        working-directory: src
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Lancement manuel : déploiement."
+          elif [ -n "$(git log --since='25 hours ago' --format=%H -- site worker.js wrangler.toml)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Changements détectés : déploiement."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Aucun changement : pas de déploiement."
+          fi
+
+      - name: Publier le Worker (site + API)
+        if: steps.check.outputs.changed == 'true'
+        working-directory: src
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config wrangler.toml
+
+      - name: Mettre à jour le jeton GitHub (secret Cloudflare)
+        if: steps.check.outputs.changed == 'true'
+        working-directory: src
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOLVARIX_GH_TOKEN: ${{ secrets.SOLVARIX_GH_TOKEN }}
+        run: printf '%s' "$SOLVARIX_GH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN --config wrangler.toml
